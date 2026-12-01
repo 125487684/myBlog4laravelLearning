@@ -14,17 +14,8 @@ class PromoteAdmin extends Command
 
     public function handle(): int
     {
-        $users = User::whereRaw('LOWER(email) = LOWER(?)', [trim($this->argument('email'))])
-            ->orderBy('id')
-            ->get();
-
-        if ($users->count() > 1) {
-            $this->error('Multiple accounts match this email (differing only by case); refusing to guess.');
-
-            return self::FAILURE;
-        }
-
-        $user = $users->first();
+        // 库中邮箱已统一小写（NormalizeEmail 中间件 + User setter），输入同样归一化后精确匹配
+        $user = User::where('email', mb_strtolower(trim($this->argument('email'))))->first();
 
         if (! $user) {
             $this->error("No user found for email: {$this->argument('email')}");
