@@ -110,7 +110,7 @@
 
                             <div>
                                 <label for="new-email" class="block text-sm font-medium text-gray-700 mb-1">{{ __('New email') }}</label>
-                                <input id="new-email" type="email" name="email" value="{{ old('email') }}" required
+                                <input id="new-email" type="email" name="email" value="{{ old('email') }}" autocapitalize="off" autocorrect="off" spellcheck="false" required
                                     class="w-full border {{ $errors->email->has('email') ? 'border-red-400' : 'border-gray-300' }} rounded-lg px-3 py-2 focus:outline-none focus:ring-2 {{ $errors->email->has('email') ? 'focus:ring-red-500 focus:border-red-500' : 'focus:ring-blue-500 focus:border-blue-500' }}"
                                     placeholder="{{ auth()->user()->email }}">
                             </div>

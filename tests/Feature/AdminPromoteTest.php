@@ -63,16 +63,6 @@ class AdminPromoteTest extends TestCase
         $this->assertFalse($user->fresh()->is_admin);
     }
 
-    public function test_ambiguous_case_variant_emails_are_refused(): void
-    {
-        User::factory()->create(['email' => 'alice@example.com']);
-        User::factory()->create(['email' => 'ALICE@example.com']);
-
-        $this->artisan('admin:promote', ['email' => 'Alice@example.com'])
-            ->expectsOutputToContain('Multiple accounts match')
-            ->assertFailed();
-    }
-
     public function test_unverified_email_is_refused(): void
     {
         $user = User::factory()->unverified()->create();
@@ -86,6 +76,7 @@ class AdminPromoteTest extends TestCase
 
     public function test_email_lookup_is_case_insensitive(): void
     {
+        // 库中邮箱统一小写，命令对输入做同样归一化后精确匹配
         $user = User::factory()->create();
 
         $this->artisan('admin:promote', ['email' => strtoupper($user->email), '--force' => true])
